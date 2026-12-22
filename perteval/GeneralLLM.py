@@ -5,7 +5,7 @@ import google.generativeai as genai
 
 from http import HTTPStatus
 from openai import OpenAI
-from zhipuai import ZhipuAI
+from zai import ZhipuAiClient
 from watsonx_llm import get_chat_response
 from model_inference import get_llm_response
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -70,7 +70,7 @@ class TransformersModel(LargeLanguageModel):
             {'role': 'system', 'content': self.context[0]},
             {'role': 'user', 'content': '\n'.join(self.context[1:])}
         ]
-        tokenized = self.tokenizer.apply_chat_template(messages, return_tensors='pt')
+        tokenized = self.tokenizer.apply_chat_template(messages, return_tensors='pt', return_dict=False)
         # tokenized = self.tokenizer(chat_template, return_tensors='pt')
         print('before generate')
         generated_tokens = self.model.generate(tokenized, max_new_tokens=1024)
@@ -301,7 +301,7 @@ class GLM(LargeLanguageModel):
         temperature: float = 0.5,
     ):
         super(GLM, self).__init__(name, description, temperature)
-        self.client = ZhipuAI(api_key=api_key)
+        self.client = ZhipuAiClient(api_key=api_key)
         self.model = model
         self.context.append({"role": "system", "content": system_prompt})
 

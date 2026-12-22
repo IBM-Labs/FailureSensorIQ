@@ -190,7 +190,8 @@ def main(args):
     print(all_data_files)
     
     tokenizer, model = load_model(args)
-    print(model.hf_device_map)
+    # transformers 5 only sets hf_device_map when the model spans several devices
+    print(getattr(model, "hf_device_map", model.device))
     
     for file in all_data_files:
         data = load_data(os.path.join(args.data_path, file))
