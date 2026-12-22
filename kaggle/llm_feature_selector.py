@@ -58,7 +58,7 @@ class LLMFeatureSelector:
             {'role': 'assistant', 'content': '{"selected_variables": ["'}
         ]
         accelerator = Accelerator()
-        tokens = self.tokenizer.apply_chat_template(messages, continue_final_message=True, return_tensors='pt').to(accelerator.device)
+        tokens = self.tokenizer.apply_chat_template(messages, continue_final_message=True, return_tensors='pt', return_dict=False).to(accelerator.device)
         output = self.model.generate(tokens, generation_config=self.generation_config, tokenizer=self.tokenizer)
         output = self.tokenizer.decode(output[0][tokens.shape[1]:], skip_special_tokens=True)
         output = '{"selected_variables": ["' + output

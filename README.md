@@ -68,18 +68,18 @@ ds_mc = load_dataset("ibm-research/FailureSensorIQ", "multi_true_multi_choice_qa
 To load the _SimplePert_, _ComplexPert_, _OptionsPert_ of the dataset, check out [load_dataset.ipynb](https://github.com/IBM/FailureSensorIQ/blob/main/load_dataset.ipynb).
 
 ## 5. Install and run our evaluation pipeline
-Tested with `python 3.10.4`  
+Requires Python 3.11 or 3.12  
 Clone repo and submodules, create a conda env
 ```
 git clone --recurse-submodules https://github.com/IBM/FailureSensorIQ.git
 cd FailureSensorIQ
 # Optional
-conda create -n failuresensoriq python=3.10.4
+conda create -n failuresensoriq python=3.12
 conda activate failuresensoriq
 ```
 Install requirements
 ```
-pip install vllm==0.8.5.post1
+pip install vllm==0.35.0
 pip install -r requirements.txt
 ```
 Run evaluation pipeline

@@ -167,7 +167,7 @@ We adopt two methods to prepare the prompt input for instruction-finetuned LLMs.
 ## 5. Usage
 
 ### Installation
-We have used `Python 3.10.13` with the following dependencies.
+Requires Python 3.11 or 3.12.
 ```shell
 pip install -r requirements.txt
 ```
